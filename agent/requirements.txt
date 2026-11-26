@@ -1,0 +1,3 @@
+# Only for the live voice path (untested). The logic and the tests need nothing.
+# livekit-agents currently requires Python 3.10 to 3.14.
+livekit-agents>=1.7

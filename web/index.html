@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After-Hours Receptionist | Demo with sample data | Gaps2Gains</title>
+<meta name="description" content="A text simulation of an after-hours receptionist for a garage door company. Demo with sample data. Not a real call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Inter+Tight:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("g2-theme"); if (t) document.documentElement.setAttribute("data-theme", t);
+      var s = localStorage.getItem("g2-size"); if (s) document.documentElement.setAttribute("data-size", s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to the demo</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <span class="brand"><span class="dot" aria-hidden="true"></span>Gaps2Gains</span>
+    <div class="tools" role="group" aria-label="Display settings">
+      <button type="button" class="tool" id="size-down" aria-label="Smaller text">A-</button>
+      <button type="button" class="tool" id="size-up" aria-label="Larger text">A+</button>
+      <button type="button" class="tool" id="theme" aria-label="Switch between light and dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="sample-pill"><span class="pill-dot" aria-hidden="true"></span>Demo with sample data</p>
+    <p class="eyebrow">For Owners who miss calls after hours</p>
+    <h1>Every missed call is a job that went to the <span class="headline-gradient">next company on Google</span></h1>
+    <p class="lede">This receptionist picks up when the office is closed. It says it is an AI assistant, finds out what is wrong with the door, offers a callback or a request for a time, and leaves you a clean summary. It never makes up a price or a visit time.</p>
+    <p class="fine">Below is a text simulation, not a real call. You type as the caller. The company, the times and the callers are made up.</p>
+  </section>
+
+  <section class="wrap demo" id="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title" class="sr-only">Try it</h2>
+    <div class="grid">
+      <div class="card chat-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Text simulation: you are the caller</p>
+            <p class="company" id="company">Ridgeline Garage Doors</p>
+          </div>
+          <button type="button" class="ghost" id="restart">Start over</button>
+        </div>
+        <div class="log" id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <form id="form" class="composer" autocomplete="off">
+          <label class="sr-only" for="input">Type what the caller says</label>
+          <input id="input" type="text" placeholder="Type what the caller says" enterkeyhint="send" autocomplete="off">
+          <button class="btn" type="submit" id="send">Send</button>
+        </form>
+        <div class="try">
+          <p class="try-label">Try one of these</p>
+          <div class="chips" id="chips">
+            <button type="button" class="chip" data-say="My garage door spring snapped and my car is stuck inside">Broken spring</button>
+            <button type="button" class="chip" data-say="How much will that cost?">Ask for a price</button>
+            <button type="button" class="chip" data-say="Can you come tonight?">Ask for a time</button>
+            <button type="button" class="chip" data-say="Am I talking to a real person?">Ask if it is a person</button>
+            <button type="button" class="chip" data-say="Do you offer financing?">Ask something unknown</button>
+          </div>
+          <button type="button" class="ghost play" id="play">Play a sample call</button>
+        </div>
+      </div>
+
+      <aside class="card summary-card" aria-labelledby="sum-title">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">What the Owner gets</p>
+            <h3 id="sum-title">Call summary</h3>
+          </div>
+          <span class="state" id="state">In progress</span>
+        </div>
+        <dl class="facts" id="facts"></dl>
+        <div class="next">
+          <p class="mini">Next steps for the Owner</p>
+          <ul id="next"></ul>
+        </div>
+        <div class="open-q" id="open-q" hidden>
+          <p class="mini">Questions it could not answer</p>
+          <ul id="open-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap rules" aria-labelledby="rules-title">
+    <h2 id="rules-title">Three rules it does not break</h2>
+    <div class="cards3">
+      <div class="card"><p class="num ok">1</p><h3>It says what it is</h3><p>The first words of every call are that it is an AI assistant, not a person. Ask it directly and it says so again.</p></div>
+      <div class="card"><p class="num ok">2</p><h3>It never invents</h3><p>No prices. No promised arrival times. It only offers times you hand it, and it words them as requests your team still confirms.</p></div>
+      <div class="card"><p class="num ok">3</p><h3>It takes a message</h3><p>If it does not know, it says so, writes the question down, and puts it at the top of your summary.</p></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap cta">
+      <h2>Want this answering <span class="headline-gradient">your</span> after-hours calls?</h2>
+      <p>Book a Free 15-Minute Call. We will look at where your missed calls go today and whether a setup like this fits your business.</p>
+      <a class="btn big" href="https://gaps2gains.com/diagnosis">Book your Free 15-Minute Call</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><strong>Demo with sample data.</strong> Ridgeline Garage Doors is a made-up company. Every name, number, address and time on this page is sample data.</p>
+  <p>This page is a text simulation. The live voice version, built on <a href="https://github.com/livekit/agents">LiveKit Agents</a> (Apache 2.0), needs provider keys and has not been tested.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

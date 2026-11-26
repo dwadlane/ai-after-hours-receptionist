@@ -1,0 +1,7 @@
+node_modules/
+dist/
+call_summaries/
+__pycache__/
+.env
+.venv/
+*.pyc

@@ -1,0 +1,15 @@
+{
+  "name": "g2-demo-after-hours-receptionist",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Portfolio demo: After-Hours Receptionist for service businesses (sample data)",
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests && node --test tests/js/parity.test.mjs tests/js/regressions.test.mjs",
+    "build": "python3 scripts/build_site.py",
+    "preview": "python3 -m http.server 4180 --directory dist",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

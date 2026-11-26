@@ -1,0 +1,11 @@
+{
+  "company": "Ridgeline Garage Doors",
+  "business_hours": "The office is open Monday to Friday, 8:00 AM to 5:00 PM.",
+  "service_area": "The team covers the Ridgeline Valley area. The Owner confirms each address.",
+  "callback_promise": "The Owner returns after-hours messages by 9:00 AM on the next business day.",
+  "slots": [
+    "Saturday morning, 9:00 to 11:00 AM",
+    "Saturday afternoon, 1:00 to 3:00 PM",
+    "Monday morning, 8:00 to 10:00 AM"
+  ]
+}

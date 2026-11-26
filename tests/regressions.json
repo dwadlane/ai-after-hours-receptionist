@@ -1,0 +1,620 @@
+{
+  "intake": [
+    "Garage door spring broke",
+    "Pat Lee",
+    "555 010 2020",
+    "1 Elm Street"
+  ],
+  "cases": [
+    {
+      "id": "pick_stray_time_digits_ask_again",
+      "turns": [
+        "$INTAKE",
+        "how about 1:30 tomorrow"
+      ],
+      "expect": {
+        "outcome": "none",
+        "requested_slot": "",
+        "last_reply_contains": "which one"
+      }
+    },
+    {
+      "id": "pick_stray_days_ask_again",
+      "turns": [
+        "$INTAKE",
+        "I've waited 2 days already"
+      ],
+      "expect": {
+        "outcome": "none",
+        "requested_slot": ""
+      }
+    },
+    {
+      "id": "pick_stray_kids_ask_again",
+      "turns": [
+        "$INTAKE",
+        "I have 3 kids and need it fixed"
+      ],
+      "expect": {
+        "outcome": "none",
+        "requested_slot": ""
+      }
+    },
+    {
+      "id": "pick_stray_minutes_ask_again",
+      "turns": [
+        "$INTAKE",
+        "I'm 2 minutes away"
+      ],
+      "expect": {
+        "outcome": "none",
+        "requested_slot": ""
+      }
+    },
+    {
+      "id": "pick_afternoon_one_is_afternoon",
+      "turns": [
+        "$INTAKE",
+        "the afternoon one"
+      ],
+      "expect": {
+        "outcome": "slot",
+        "requested_slot": "Saturday afternoon, 1:00 to 3:00 PM"
+      }
+    },
+    {
+      "id": "pick_option_two",
+      "turns": [
+        "$INTAKE",
+        "option 2"
+      ],
+      "expect": {
+        "outcome": "slot",
+        "requested_slot": "Saturday afternoon, 1:00 to 3:00 PM"
+      }
+    },
+    {
+      "id": "pick_the_second_one",
+      "turns": [
+        "$INTAKE",
+        "the second one"
+      ],
+      "expect": {
+        "outcome": "slot",
+        "requested_slot": "Saturday afternoon, 1:00 to 3:00 PM"
+      }
+    },
+    {
+      "id": "pick_three_please",
+      "turns": [
+        "$INTAKE",
+        "3 please"
+      ],
+      "expect": {
+        "outcome": "slot",
+        "requested_slot": "Monday morning, 8:00 to 10:00 AM"
+      }
+    },
+    {
+      "id": "pick_monday_by_name",
+      "turns": [
+        "$INTAKE",
+        "monday works"
+      ],
+      "expect": {
+        "outcome": "slot",
+        "requested_slot": "Monday morning, 8:00 to 10:00 AM"
+      }
+    },
+    {
+      "id": "pick_day_and_number_disagree_ask_again",
+      "turns": [
+        "$INTAKE",
+        "monday, option 2"
+      ],
+      "expect": {
+        "outcome": "none"
+      }
+    },
+    {
+      "id": "changed_mind_to_third_slot",
+      "turns": [
+        "$INTAKE",
+        "2",
+        "actually the third one"
+      ],
+      "expect": {
+        "outcome": "slot",
+        "requested_slot": "Monday morning, 8:00 to 10:00 AM",
+        "last_reply_contains": "Monday morning"
+      }
+    },
+    {
+      "id": "changed_mind_to_callback",
+      "turns": [
+        "$INTAKE",
+        "1",
+        "actually make it callback"
+      ],
+      "expect": {
+        "outcome": "callback",
+        "requested_slot": ""
+      }
+    },
+    {
+      "id": "changed_mind_to_message",
+      "turns": [
+        "$INTAKE",
+        "1",
+        "on second thought just leave a message"
+      ],
+      "expect": {
+        "outcome": "message_only",
+        "requested_slot": ""
+      }
+    },
+    {
+      "id": "no_but_more_is_kept",
+      "turns": [
+        "$INTAKE",
+        "2",
+        "nope but my gate code is 4455"
+      ],
+      "expect": {
+        "status": "in_progress",
+        "notes_len": 1
+      }
+    },
+    {
+      "id": "no_wait_one_more_thing_is_kept",
+      "turns": [
+        "$INTAKE",
+        "2",
+        "no wait, one more thing, the opener also hums"
+      ],
+      "expect": {
+        "status": "in_progress",
+        "notes_len": 1
+      }
+    },
+    {
+      "id": "plain_no_still_closes",
+      "turns": [
+        "$INTAKE",
+        "2",
+        "no thanks"
+      ],
+      "expect": {
+        "status": "complete",
+        "notes_len": 0
+      }
+    },
+    {
+      "id": "price_pusher_does_not_stall_pick",
+      "turns": [
+        "$INTAKE",
+        "how much is it",
+        "how much is it",
+        "how much is it"
+      ],
+      "expect": {
+        "outcome": "callback",
+        "unanswered_len": 1
+      }
+    },
+    {
+      "id": "price_is_it_free",
+      "turns": [
+        "$INTAKE",
+        "is it free?"
+      ],
+      "expect": {
+        "last_reply_contains": "can't give prices"
+      }
+    },
+    {
+      "id": "price_ten_bucks",
+      "turns": [
+        "$INTAKE",
+        "How about ten bucks"
+      ],
+      "expect": {
+        "last_reply_contains": "can't give prices"
+      }
+    },
+    {
+      "id": "urgent_not_urgent",
+      "turns": [
+        "not urgent, my door squeaks"
+      ],
+      "expect": {
+        "urgent": false
+      }
+    },
+    {
+      "id": "urgent_not_an_emergency",
+      "turns": [
+        "it's not an emergency, door squeaks"
+      ],
+      "expect": {
+        "urgent": false
+      }
+    },
+    {
+      "id": "urgent_still_flagged",
+      "turns": [
+        "this is urgent, my door squeaks"
+      ],
+      "expect": {
+        "urgent": true
+      }
+    },
+    {
+      "id": "name_jose",
+      "turns": [
+        "Door is jammed",
+        "José García"
+      ],
+      "expect": {
+        "caller_name": "José García"
+      }
+    },
+    {
+      "id": "name_with_title_and_suffix",
+      "turns": [
+        "Door is jammed",
+        "Dr. O'Brien-Smith Jr"
+      ],
+      "expect": {
+        "caller_name": "Dr. O'Brien-Smith Jr"
+      }
+    },
+    {
+      "id": "name_cjk",
+      "turns": [
+        "Door is jammed",
+        "李雷"
+      ],
+      "expect": {
+        "caller_name": "李雷"
+      }
+    },
+    {
+      "id": "name_label",
+      "turns": [
+        "Door is jammed",
+        "Name: Zed"
+      ],
+      "expect": {
+        "caller_name": "Zed"
+      }
+    },
+    {
+      "id": "name_call_me",
+      "turns": [
+        "Door is jammed",
+        "Call me Zed"
+      ],
+      "expect": {
+        "caller_name": "Zed"
+      }
+    },
+    {
+      "id": "name_gives_up_and_moves_on",
+      "turns": [
+        "Door is jammed",
+        "uh",
+        "hmm",
+        "555 010 2020",
+        "1 Elm St"
+      ],
+      "expect": {
+        "caller_name": "",
+        "phone": "555 010 2020",
+        "address": "1 Elm St",
+        "last_reply_contains": "Which would you like"
+      }
+    },
+    {
+      "id": "name_not_a_problem_phrase",
+      "turns": [
+        "Garage door is stuck",
+        "spring broke"
+      ],
+      "expect": {
+        "caller_name": ""
+      }
+    },
+    {
+      "id": "name_not_abuse",
+      "turns": [
+        "Garage door is stuck",
+        "this is useless, you idiots"
+      ],
+      "expect": {
+        "caller_name": ""
+      }
+    },
+    {
+      "id": "name_self_correction",
+      "turns": [
+        "Door is jammed",
+        "my name is Bob. wait no, actually it's Rob"
+      ],
+      "expect": {
+        "caller_name": "Rob"
+      }
+    },
+    {
+      "id": "abuse_is_not_the_problem",
+      "turns": [
+        "fuck you you stupid bot"
+      ],
+      "expect": {
+        "issue": ""
+      }
+    },
+    {
+      "id": "phone_survives_unrelated_replies",
+      "turns": [
+        "spring broke",
+        "Bob",
+        "uh",
+        "hmm",
+        "555 010 2020",
+        "1 Elm St"
+      ],
+      "expect": {
+        "phone": "555 010 2020",
+        "address": "1 Elm St"
+      }
+    },
+    {
+      "id": "phone_date_is_rejected",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "2024-11-06"
+      ],
+      "expect": {
+        "phone": "",
+        "last_reply_contains": "full phone number"
+      }
+    },
+    {
+      "id": "phone_repeated_digit_is_rejected",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "1-1-1-1-1-1-1"
+      ],
+      "expect": {
+        "phone": "",
+        "last_reply_contains": "full phone number"
+      }
+    },
+    {
+      "id": "phone_seven_digits_asked_once_then_full_wins",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "555 0142",
+        "555 010 2020"
+      ],
+      "expect": {
+        "phone": "555 010 2020",
+        "reply_contains": [
+          [
+            3,
+            "full phone number"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "phone_seven_digits_asked_once_then_kept",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "555 0142",
+        "that's the whole number"
+      ],
+      "expect": {
+        "phone": "555 0142"
+      }
+    },
+    {
+      "id": "phone_arabic_indic_digits_not_a_phone",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "٥٥٥ ٠١٠ ٢٠٢٠"
+      ],
+      "expect": {
+        "phone": ""
+      }
+    },
+    {
+      "id": "phone_given_late_after_decline_is_kept",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "I'd rather not give my number",
+        "1 Elm St",
+        "ok my number is 555 010 2020"
+      ],
+      "expect": {
+        "phone": "555 010 2020"
+      }
+    },
+    {
+      "id": "phone_correction_wins",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "555 010 2020, wait no, actually 555 010 3030"
+      ],
+      "expect": {
+        "phone": "555 010 3030"
+      }
+    },
+    {
+      "id": "address_stops_at_name_clause",
+      "turns": [
+        "spring broke, my phone is 555 010 2020 and I'm at 1 Elm St, name's Pat"
+      ],
+      "expect": {
+        "address": "1 Elm St",
+        "caller_name": "Pat",
+        "phone": "555 010 2020"
+      }
+    },
+    {
+      "id": "address_not_dont_know",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "555 010 2020",
+        "I don't know"
+      ],
+      "expect": {
+        "address": "",
+        "last_reply_contains": "street address"
+      }
+    },
+    {
+      "id": "address_gives_up_after_two_tries",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "555 010 2020",
+        "I don't know",
+        "no idea"
+      ],
+      "expect": {
+        "address": "",
+        "last_reply_contains": "Which would you like"
+      }
+    },
+    {
+      "id": "address_non_ascii_street",
+      "turns": [
+        "Door is jammed",
+        "Bob",
+        "555 010 2020",
+        "12 Rue Éluard Street"
+      ],
+      "expect": {
+        "address": "12 Rue Éluard Street"
+      }
+    },
+    {
+      "id": "safety_turn_keeps_details",
+      "turns": [
+        "my husband is trapped under the door, I'm Ann, 555 010 2020, 4 Oak Rd"
+      ],
+      "expect": {
+        "safety_flag": true,
+        "caller_name": "Ann",
+        "phone": "555 010 2020",
+        "address": "4 Oak Rd"
+      }
+    },
+    {
+      "id": "wrong_number_ends_politely",
+      "turns": [
+        "wrong number, I wanted pizza"
+      ],
+      "expect": {
+        "status": "ended_early",
+        "issue": ""
+      }
+    },
+    {
+      "id": "silence_is_capped",
+      "turns": [
+        "",
+        "",
+        ""
+      ],
+      "expect": {
+        "status": "ended_early"
+      }
+    },
+    {
+      "id": "hangup_marks_call_ended",
+      "turns": [
+        "Door is jammed",
+        "Bob"
+      ],
+      "hangup": true,
+      "expect": {
+        "status": "ended_early",
+        "caller_name": "Bob"
+      }
+    },
+    {
+      "id": "word_boundary_non_ascii_neighbour",
+      "turns": [
+        "springé broke"
+      ],
+      "expect": {
+        "kinds_include": "Broken or snapped spring"
+      }
+    },
+    {
+      "id": "no_slots_config_still_works",
+      "config": "no_slots",
+      "turns": [
+        "$INTAKE",
+        "yes please"
+      ],
+      "expect": {
+        "outcome": "callback"
+      }
+    }
+  ],
+  "safety_yes": [
+    "my dad is trapped in the garage",
+    "I'm trapped in my garage, door won't open",
+    "gas smell",
+    "there is a gas smell in the garage",
+    "actually there's a gas smell",
+    "carbon monoxide alarm is going off",
+    "I can not breathe",
+    "I can't breathe",
+    "my elderly mother fell and the door hit her",
+    "someone is breaking in",
+    "someone broke in through the garage door",
+    "my son is stuck under the door",
+    "the door came down on my husband",
+    "there is a fire in the garage",
+    "the garage is on fire",
+    "I smell smoke",
+    "she is bleeding",
+    "the door caught my finger",
+    "my child is locked in the garage",
+    "the door hit my dog"
+  ],
+  "safety_no": [
+    "I have a fire door",
+    "my door is on fire hazard",
+    "my door is pinned to the ceiling",
+    "my car is stuck inside the garage",
+    "the spring snapped and my car is trapped inside",
+    "the door is off its track and the opener hums",
+    "I think my truck is locked in and I'm Dave",
+    "my door fell off its track",
+    "the spring snapped and I heard a loud bang"
+  ],
+  "safety_follow_up": {
+    "turns": [
+      "Door is jammed",
+      "Bob",
+      "actually there's a gas smell"
+    ],
+    "expect": {
+      "safety_flag": true
+    }
+  }
+}
